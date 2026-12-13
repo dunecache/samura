@@ -145,7 +145,7 @@ git add scripts packages .github && git commit -m "feat: dev.samura bootstrap, 2
 ### Task 3: App fork skeleton — identity, strip terminal, consume bootstrap
 
 **Files:**
-- Clone: `app/` from `github.com/dunecache/Cove` (existing termux-app fork; branch `feature/acp-backend`)
+- Clone: `app/` from `github.com/dunecache/samura-app` (Samura's termux-app fork, seeded from upstream `termux/termux-app` history; branch `feature/acp-backend`)
 - Modify: `app/settings.gradle`, `app/build.gradle`, `shared/.../TermuxConstants.java`, manifests
 - Delete: terminal modules' references, Settings/Help/Report/FileReceiver/RunCommand components
 - Test: gradle build + `aapt2 dump badging`

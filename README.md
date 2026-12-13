@@ -10,7 +10,7 @@ service-owned subprocess.
 | Repo | Role |
 |---|---|
 | `dunecache/samura` (this repo) | Design specs, implementation plans, ACP spike fixtures, captured reference artifacts |
-| [`dunecache/Cove`](https://github.com/dunecache/Cove) | termux-app fork — the Android app (`dev.samura`) |
+| [`dunecache/samura-app`](https://github.com/dunecache/samura-app) | termux-app fork — the Android app (`dev.samura`); own repo seeded from upstream `termux/termux-app` history |
 | [`dunecache/samura-packages`](https://github.com/dunecache/samura-packages) | termux-packages fork — builds the stripped bootstrap, published as GitHub releases |
 
 ## Design
