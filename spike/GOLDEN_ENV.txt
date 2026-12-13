@@ -1,0 +1,39 @@
+# Golden environment exported by today's wrapper ($PREFIX/bin/opencode)
+# Captured from the reference device install. Values are the wrapper's
+# resolved assignments; EnvBuilder (Task 4) must reproduce this set,
+# scoped per child type (musl-only vars never reach bionic children).
+#
+# Base (all children):
+export HOME                       # inherited (= files/home)
+export PATH                       # inherited (must include $PREFIX/bin)
+export PREFIX="/data/data/com.termux/files/usr"   # -> dev.samura prefix in samura
+export TERM="${TERM:-xterm-256color}"
+export LANG="${LANG:-en_US.UTF-8}"
+export TZ                         # derived via getprop persist.sys.timezone / /etc/localtime
+export TMPDIR="${TMPDIR:-$HOME/tmp}"
+export TEMP="$TMPDIR"
+export TMP="$TMPDIR"
+export TERMUX_VERSION             # inherited from app env (BuildConfig.VERSION_NAME)
+export ANDROID_ROOT="${ANDROID_ROOT:-/system}"
+export LD_LIBRARY_PATH="/data/data/com.termux/files/usr/lib"   # bionic children
+export SSL_CERT_FILE="/data/data/com.termux/files/usr/etc/tls/cert.pem"
+export NODE_EXTRA_CA_CERTS="/data/data/com.termux/files/usr/etc/tls/cert.pem"
+export CURL_CA_BUNDLE="/data/data/com.termux/files/usr/etc/tls/cert.pem"
+#
+# OpenCode (musl acp) child only:
+export LD_PRELOAD="/data/data/com.termux/files/usr/lib/libresolvefix.so"
+export HTTP_PROXY="http://127.0.0.1:8080"    # samura: 18080
+export http_proxy="http://127.0.0.1:8080"
+export HTTPS_PROXY="http://127.0.0.1:8080"
+export https_proxy="http://127.0.0.1:8080"
+export NO_PROXY="localhost,127.0.0.1,::1"
+export no_proxy="localhost,127.0.0.1,::1"
+export NODE_OPTIONS="--dns-result-order=ipv4first"
+#
+# Proxy (proxy.py) child only:
+#   PROXY_DEBUG=1 (wrapper/watchdog); PROXY_PORT unset today (default 8080),
+#   samura sets PROXY_PORT=18080. No HTTP_PROXY/LD_PRELOAD for proxy child.
+#
+# NOT set by today's wrapper (backend must set explicitly):
+#   SHELL=$PREFIX/bin/bash   (login shell provides it today; acp needs it)
+#   XDG_*, OPENCODE_*        (unset today; spike diff confirms nothing needed)

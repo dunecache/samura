@@ -129,7 +129,7 @@ git commit -m "spike: capture reference artifacts, golden env, ACP fixtures"
 
 - [ ] **Step 3: Implement overlay script + workflow**
 
-`add-opencode-overlay.sh`: verify+extract the upstream tgz by pinned SHA into staging, copy binary (0700), captured musl libs + `libresolvefix.so` into `lib/`, copy `proxy.py` with the 8080→18080 self-check replacement (`sed -i 's/127.0.0.1:8080/127.0.0.1:18080/'` on the copy only). Workflow: checkout, `./scripts/run-docker.sh ./scripts/build-bootstraps.sh --architectures aarch64 -f`, sha256sum, upload release assets. Cache Docker layer and `output/` debs keyed on seed list hash.
+`add-opencode-overlay.sh`: verify+extract the upstream tgz by pinned SHA into staging, copy binary (0700) and **patch its `PT_INTERP` in place** (`com.termux`→`dev.samura`, equal length byte replacement, assert exactly one occurrence of `/data/data/com.termux/files/usr/lib/ld-musl-aarch64.so.1`) — spike-proven necessary: explicit loader invocation breaks the binary's standalone-server self-reexec; also copy the loader to `$BOOTSTRAP_ROOTFS/$TERMUX_PREFIX/lib/ld-musl-aarch64.so.1`; captured musl libs + `libresolvefix.so` into `lib/`; copy `proxy.py` with the 8080→18080 self-check replacement (`sed -i 's/127.0.0.1:8080/127.0.0.1:18080/'` on the copy only). Workflow: checkout, `./scripts/run-docker.sh ./scripts/build-bootstraps.sh --architectures aarch64 -f`, sha256sum, upload release assets. Cache Docker layer and `output/` debs keyed on seed list hash.
 
 - [ ] **Step 4: Run build (CI or local Docker), verify**
 
@@ -237,7 +237,7 @@ Transport: piped streams fed fixture lines → request/response correlation by i
 
 **Interfaces:**
 - Consumes: Tasks 4–6 exactly as specified there.
-- Produces service binder API for Task 8: `List<SessionInfo> getSessions()`, `String getActiveSessionId()`, `void newSession(String cwd)`, `void loadSession(String sessionId)`, `void sendPrompt(String sessionId, String text)`, `void cancelPrompt(String sessionId)`, `void answerPermission(String requestId, String optionId)`, `void setBackendListener(BackendListener)`; `SamuraBackend.start()`: sweep → proxy.ensureRunning → spawn acp (argv: `<lib>/ld-musl-aarch64.so.1 <libexec>/opencode-v2-musl.bin acp`, env `openCodeEnv`) → initialize → load active session or new in `$HOME`; `SamuraBackend.stop()`: fail pending, cancel, destroy acp, stop proxy monitor.
+- Produces service binder API for Task 8: `List<SessionInfo> getSessions()`, `String getActiveSessionId()`, `void newSession(String cwd)`, `void loadSession(String sessionId)`, `void sendPrompt(String sessionId, String text)`, `void cancelPrompt(String sessionId)`, `void answerPermission(String requestId, String optionId)`, `void setBackendListener(BackendListener)`; `SamuraBackend.start()`: sweep → proxy.ensureRunning → spawn acp (argv: `<libexec>/opencode-v2-musl.bin acp` executed directly — patched `PT_INTERP` loads musl; env `openCodeEnv`) → initialize → load active session or new in `$HOME`; `SamuraBackend.stop()`: fail pending, cancel, destroy acp, stop proxy monitor.
 
 - [ ] **Step 1: Failing test** — fake factory composition: start order asserted (sweep before proxy before acp before initialize), stop destroys in reverse, acp exit triggers exactly one restart+reload, unauthenticated prompt error forwarded to listener without killing backend.
 

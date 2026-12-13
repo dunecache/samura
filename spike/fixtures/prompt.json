@@ -1,0 +1,345 @@
+{
+  "response": {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "error": {
+      "code": -32603,
+      "message": "Internal error: Top up at least $7 in total to unlock 25M free tokens daily for life. Top up at https://apinex.bond/billing",
+      "data": {
+        "service": "session",
+        "errorName": "provider.quota"
+      }
+    }
+  },
+  "updateKinds": [
+    "available_commands_update"
+  ],
+  "lines": [
+    {
+      "dir": "->",
+      "msg": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "initialize",
+        "params": {
+          "protocolVersion": 1,
+          "clientCapabilities": {
+            "fs": {
+              "readTextFile": false,
+              "writeTextFile": false
+            },
+            "terminal": false
+          },
+          "clientInfo": {
+            "name": "samura-spike",
+            "version": "0.0.1"
+          }
+        }
+      }
+    },
+    {
+      "dir": "<-",
+      "msg": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "protocolVersion": 1,
+          "agentCapabilities": {
+            "loadSession": true,
+            "mcpCapabilities": {
+              "http": true,
+              "sse": false
+            },
+            "promptCapabilities": {
+              "embeddedContext": true,
+              "image": true
+            },
+            "sessionCapabilities": {
+              "additionalDirectories": {},
+              "close": {},
+              "delete": {},
+              "fork": {},
+              "list": {},
+              "resume": {}
+            },
+            "_meta": {
+              "opencode/child-session-updates": true
+            }
+          },
+          "authMethods": [
+            {
+              "description": "Run `opencode auth login` in the terminal",
+              "name": "Login with opencode",
+              "id": "opencode-login"
+            }
+          ],
+          "agentInfo": {
+            "name": "OpenCode",
+            "version": "2.2.2"
+          }
+        }
+      }
+    },
+    {
+      "dir": "->",
+      "msg": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "method": "session/new",
+        "params": {
+          "cwd": "/data/data/com.termux/files/home/tmp-acp-spike",
+          "mcpServers": []
+        }
+      }
+    },
+    {
+      "dir": "<-",
+      "msg": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "result": {
+          "sessionId": "ses_d933ca9f3ffeZzTdKrSesr6RKN",
+          "configOptions": [
+            {
+              "id": "model",
+              "name": "Model",
+              "category": "model",
+              "type": "select",
+              "currentValue": "apinex/free/glm-5.3-flash",
+              "options": [
+                {
+                  "value": "OC2A/amazon-ergo-1.0",
+                  "name": "OC2A/amazon-ergo-1.0"
+                },
+                {
+                  "value": "OC2A/big-pickle",
+                  "name": "OC2A/big-pickle"
+                },
+                {
+                  "value": "__truncated__",
+                  "name": "__truncated__"
+                }
+              ]
+            },
+            {
+              "id": "effort",
+              "name": "Effort",
+              "description": "Available effort levels for this model",
+              "category": "thought_level",
+              "type": "select",
+              "currentValue": "default",
+              "options": [
+                {
+                  "value": "low",
+                  "name": "Low"
+                },
+                {
+                  "value": "medium",
+                  "name": "Medium"
+                },
+                {
+                  "value": "__truncated__",
+                  "name": "__truncated__"
+                }
+              ]
+            },
+            {
+              "id": "mode",
+              "name": "Session Mode",
+              "category": "mode",
+              "type": "select",
+              "currentValue": "build",
+              "options": [
+                {
+                  "value": "build",
+                  "name": "Build",
+                  "description": "The default agent. Executes tools based on configured permissions."
+                },
+                {
+                  "value": "plan",
+                  "name": "Plan",
+                  "description": "Read-only agent for exploring the codebase and planning work before implementation."
+                },
+                {
+                  "value": "__truncated__",
+                  "name": "__truncated__"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dir": "->",
+      "msg": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "method": "session/prompt",
+        "params": {
+          "sessionId": "ses_d933ca9f3ffeZzTdKrSesr6RKN",
+          "prompt": [
+            {
+              "type": "text",
+              "text": "Reply with exactly: hi"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dir": "<-",
+      "msg": {
+        "jsonrpc": "2.0",
+        "method": "session/update",
+        "params": {
+          "sessionId": "ses_d933ca9f3ffeZzTdKrSesr6RKN",
+          "update": {
+            "sessionUpdate": "available_commands_update",
+            "availableCommands": [
+              {
+                "name": "init",
+                "description": "guided AGENTS.md setup"
+              },
+              {
+                "name": "review",
+                "description": "review changes [commit|branch|pr], defaults to uncommitted"
+              },
+              {
+                "name": "goal",
+                "description": "keep working until an objective is met [pause|resume|clear]"
+              },
+              {
+                "name": "compact",
+                "description": "Compact the session"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "dir": "<-",
+      "msg": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "error": {
+          "code": -32603,
+          "message": "Internal error: Top up at least $7 in total to unlock 25M free tokens daily for life. Top up at https://apinex.bond/billing",
+          "data": {
+            "service": "session",
+            "errorName": "provider.quota"
+          }
+        }
+      }
+    },
+    {
+      "dir": "->",
+      "msg": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "method": "session/load",
+        "params": {
+          "sessionId": "ses_d933ca9f3ffeZzTdKrSesr6RKN",
+          "cwd": "/data/data/com.termux/files/home/tmp-acp-spike",
+          "mcpServers": []
+        }
+      }
+    },
+    {
+      "dir": "<-",
+      "msg": {
+        "jsonrpc": "2.0",
+        "method": "session/update",
+        "params": {
+          "sessionId": "ses_d933ca9f3ffeZzTdKrSesr6RKN",
+          "update": {
+            "sessionUpdate": "user_message_chunk",
+            "messageId": "msg_26cc356760019w761kkgaOIQWS",
+            "content": {
+              "type": "text",
+              "text": "Reply with exactly: hi"
+            }
+          }
+        }
+      }
+    },
+    {
+      "dir": "<-",
+      "msg": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "result": {
+          "configOptions": [
+            {
+              "id": "model",
+              "name": "Model",
+              "category": "model",
+              "type": "select",
+              "currentValue": "apinex/free/glm-5.3-flash",
+              "options": [
+                {
+                  "value": "OC2A/amazon-ergo-1.0",
+                  "name": "OC2A/amazon-ergo-1.0"
+                },
+                {
+                  "value": "OC2A/big-pickle",
+                  "name": "OC2A/big-pickle"
+                },
+                {
+                  "value": "__truncated__",
+                  "name": "__truncated__"
+                }
+              ]
+            },
+            {
+              "id": "effort",
+              "name": "Effort",
+              "description": "Available effort levels for this model",
+              "category": "thought_level",
+              "type": "select",
+              "currentValue": "default",
+              "options": [
+                {
+                  "value": "low",
+                  "name": "Low"
+                },
+                {
+                  "value": "medium",
+                  "name": "Medium"
+                },
+                {
+                  "value": "__truncated__",
+                  "name": "__truncated__"
+                }
+              ]
+            },
+            {
+              "id": "mode",
+              "name": "Session Mode",
+              "category": "mode",
+              "type": "select",
+              "currentValue": "build",
+              "options": [
+                {
+                  "value": "build",
+                  "name": "Build",
+                  "description": "The default agent. Executes tools based on configured permissions."
+                },
+                {
+                  "value": "plan",
+                  "name": "Plan",
+                  "description": "Read-only agent for exploring the codebase and planning work before implementation."
+                },
+                {
+                  "value": "__truncated__",
+                  "name": "__truncated__"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

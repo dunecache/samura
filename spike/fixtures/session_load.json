@@ -1,0 +1,74 @@
+{
+  "jsonrpc": "2.0",
+  "id": 4,
+  "result": {
+    "configOptions": [
+      {
+        "id": "model",
+        "name": "Model",
+        "category": "model",
+        "type": "select",
+        "currentValue": "apinex/free/glm-5.3-flash",
+        "options": [
+          {
+            "value": "OC2A/amazon-ergo-1.0",
+            "name": "OC2A/amazon-ergo-1.0"
+          },
+          {
+            "value": "OC2A/big-pickle",
+            "name": "OC2A/big-pickle"
+          },
+          {
+            "value": "__truncated__",
+            "name": "__truncated__"
+          }
+        ]
+      },
+      {
+        "id": "effort",
+        "name": "Effort",
+        "description": "Available effort levels for this model",
+        "category": "thought_level",
+        "type": "select",
+        "currentValue": "default",
+        "options": [
+          {
+            "value": "low",
+            "name": "Low"
+          },
+          {
+            "value": "medium",
+            "name": "Medium"
+          },
+          {
+            "value": "__truncated__",
+            "name": "__truncated__"
+          }
+        ]
+      },
+      {
+        "id": "mode",
+        "name": "Session Mode",
+        "category": "mode",
+        "type": "select",
+        "currentValue": "build",
+        "options": [
+          {
+            "value": "build",
+            "name": "Build",
+            "description": "The default agent. Executes tools based on configured permissions."
+          },
+          {
+            "value": "plan",
+            "name": "Plan",
+            "description": "Read-only agent for exploring the codebase and planning work before implementation."
+          },
+          {
+            "value": "__truncated__",
+            "name": "__truncated__"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -77,9 +77,15 @@ Termux bootstrap machinery are all reused unchanged.
   Android 15.
 - OpenCode binary is a musl-linked ET_EXEC ELF for aarch64
   (231 MB unpacked, ~113 MB gzipped). It cannot be loaded by Android's
-  bionic linker; it must be executed via its bundled musl loader. Its
-  `PT_INTERP` points at the stock Termux prefix, so the loader is invoked
-  explicitly and the interpreter string is ignored.
+  bionic linker; it runs via its bundled musl loader as `PT_INTERP`.
+  **Spike ruling (Task 1):** the binary must be exec'd *directly*, not
+  via explicit loader invocation — `acp` spawns a standalone server by
+  re-execing `/proc/self/exe`, which under explicit-loader invocation
+  is the loader itself and dies ("Standalone server exited before
+  reporting readiness"). The overlay copy therefore has its
+  `PT_INTERP` string patched `com.termux` → `dev.samura` (equal
+  length, in-place byte replacement) and the loader is also installed
+  at `$PREFIX/lib/ld-musl-aarch64.so.1`.
 - Musl DNS does not work on Android (bionic resolver / blocked raw UDP
   port 53; Bun/c-ares bypasses resolv.conf fixes). Outbound HTTPS from
   OpenCode must continue to go through `proxy.py` on 127.0.0.1:8080,
@@ -193,7 +199,8 @@ Added to the bootstrap rootfs at build time, after debs are extracted
 
 ```
 libexec/opencode/
-  opencode-v2-musl.bin          # 231 MB, mode 0700
+  opencode-v2-musl.bin          # 231 MB, mode 0700; PT_INTERP patched
+                                # com.termux -> dev.samura (equal length)
   proxy.py                      # unchanged
   proxy-watchdog.sh             # retired (see §4), kept out of the zip
   lib/
@@ -251,9 +258,9 @@ stdin/stdout/stderr) with reader threads; there is no PTY anywhere.
   `proxy-watchdog.sh` is retired: its loop becomes this manager.
   Log rotation (1 MB truncate-in-place) is replicated or dropped —
   builder detail, proxy.log size must stay bounded.
-- **AcpProcess**: spawns
-  `$PREFIX/libexec/opencode/lib/ld-musl-aarch64.so.1
-   $PREFIX/libexec/opencode/opencode-v2-musl.bin acp`
+- **AcpProcess**: spawns `$PREFIX/libexec/opencode/opencode-v2-musl.bin acp`
+  directly (kernel invokes the loader via the patched `PT_INTERP`;
+  loader file also present at `$PREFIX/lib/ld-musl-aarch64.so.1`)
   with the per-child env from §5. Owns the JSON-RPC plumbing (§6).
   On unexpected exit: restart with backoff, then reload sessions (§7).
 - **Teardown**: service stop destroys all tracked children
