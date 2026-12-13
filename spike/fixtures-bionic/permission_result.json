@@ -1,0 +1,53 @@
+{
+  "dir": "-> (permission answer)",
+  "for": 0,
+  "optionId": "once",
+  "kind": "allow_once",
+  "result": {
+    "outcome": {
+      "outcome": "selected",
+      "optionId": "once"
+    }
+  },
+  "request": {
+    "jsonrpc": "2.0",
+    "id": 0,
+    "method": "session/request_permission",
+    "params": {
+      "sessionId": "ses_d8fd1f8b9ffeCt6T5LKmCDAeI3",
+      "toolCall": {
+        "toolCallId": "call_10788724811552860873",
+        "name": "shell",
+        "title": "echo hi-from-spike",
+        "kind": "execute",
+        "status": "pending",
+        "locations": [
+          {
+            "path": "/data/data/com.termux/files/home/.cache/samura-spike-bionic/home-unauth/tmp-acp-spike"
+          }
+        ],
+        "rawInput": {
+          "command": "echo hi-from-spike",
+          "cwd": "/data/data/com.termux/files/home/.cache/samura-spike-bionic/home-unauth/tmp-acp-spike"
+        }
+      },
+      "options": [
+        {
+          "optionId": "once",
+          "kind": "allow_once",
+          "name": "Allow once"
+        },
+        {
+          "optionId": "always",
+          "kind": "allow_always",
+          "name": "Always allow"
+        },
+        {
+          "optionId": "reject",
+          "kind": "reject_once",
+          "name": "Reject"
+        }
+      ]
+    }
+  }
+}

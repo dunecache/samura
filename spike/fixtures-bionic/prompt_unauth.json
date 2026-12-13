@@ -1,0 +1,1000 @@
+{
+  "summary": {
+    "mode": "unauth",
+    "deny": false,
+    "ask": false,
+    "initialize": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "protocolVersion": 1,
+        "agentCapabilities": {
+          "loadSession": true,
+          "mcpCapabilities": {
+            "http": true,
+            "sse": false
+          },
+          "promptCapabilities": {
+            "embeddedContext": true,
+            "image": true
+          },
+          "sessionCapabilities": {
+            "additionalDirectories": {},
+            "close": {},
+            "delete": {},
+            "fork": {},
+            "list": {},
+            "resume": {}
+          },
+          "_meta": {
+            "opencode/child-session-updates": true
+          }
+        },
+        "authMethods": [
+          {
+            "description": "Run `opencode auth login` in the terminal",
+            "name": "Login with opencode",
+            "id": "opencode-login"
+          }
+        ],
+        "_meta": {
+          "steering": {
+            "supported": true
+          }
+        },
+        "agentInfo": {
+          "name": "OpenCode",
+          "version": "2.3.2"
+        }
+      }
+    },
+    "session_new": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "result": {
+        "sessionId": "ses_d8fd04ddaffeDITL56pF8iIoWX",
+        "configOptions": [
+          {
+            "id": "model",
+            "name": "Model",
+            "category": "model",
+            "type": "select",
+            "currentValue": "google/gemini-3.5-flash-lite",
+            "options": [
+              {
+                "value": "google/deep-research-max-preview-04-2026",
+                "name": "google/Deep Research Max Preview (Apr-21-2026)"
+              },
+              {
+                "value": "google/deep-research-preview-04-2026",
+                "name": "google/Deep Research Preview (Apr-21-2026)"
+              },
+              {
+                "value": "google/gemini-2.5-flash-lite",
+                "name": "google/Gemini 2.5 Flash-Lite"
+              },
+              {
+                "value": "google/gemini-3-flash-preview",
+                "name": "google/Gemini 3 Flash Preview"
+              },
+              {
+                "value": "google/gemini-3.1-pro-preview",
+                "name": "google/Gemini 3.1 Pro Preview"
+              },
+              {
+                "value": "google/gemini-3.1-pro-preview-customtools",
+                "name": "google/Gemini 3.1 Pro Preview Custom Tools"
+              },
+              {
+                "value": "google/gemini-3.5-flash-lite",
+                "name": "google/Gemini 3.5 Flash Lite"
+              },
+              {
+                "value": "google/gemini-3.6-flash",
+                "name": "google/Gemini 3.6 Flash"
+              },
+              {
+                "value": "google/gemini-3.8-flash",
+                "name": "google/Gemini 3.8 Flash"
+              },
+              {
+                "value": "google/gemini-4-carbon",
+                "name": "google/Gemini 4 Carbon"
+              },
+              {
+                "value": "google/gemini-4-hydrogen",
+                "name": "google/Gemini 4 Hydrogen"
+              },
+              {
+                "value": "google/gemini-4-neon",
+                "name": "google/Gemini 4 Neon"
+              },
+              {
+                "value": "google/gemini-flash-latest",
+                "name": "google/Gemini Flash Latest"
+              },
+              {
+                "value": "google/gemini-flash-lite-latest",
+                "name": "google/Gemini Flash-Lite Latest"
+              },
+              {
+                "value": "google/gemini-pro-latest",
+                "name": "google/Gemini Pro Latest"
+              },
+              {
+                "value": "google/gemini-robotics-er-2-preview",
+                "name": "google/Gemini Robotics-ER 2 Preview"
+              },
+              {
+                "value": "google/gemma-4-26b-a4b-it",
+                "name": "google/Gemma 4 26B A4B IT"
+              },
+              {
+                "value": "google/gemma-4-31b-it",
+                "name": "google/Gemma 4 31B IT"
+              },
+              {
+                "value": "opencode/big-pickle",
+                "name": "opencode/Big Pickle"
+              },
+              {
+                "value": "opencode/deepseek-v4.1-flash-free",
+                "name": "opencode/DeepSeek V4.1 Flash Free"
+              },
+              {
+                "value": "opencode/flint-v1.1-free",
+                "name": "opencode/Flint 1.1 Free"
+              },
+              {
+                "value": "opencode/hy4-flash-free",
+                "name": "opencode/Hy4 flash Free"
+              },
+              {
+                "value": "opencode/iceman-free",
+                "name": "opencode/Iceman Free"
+              },
+              {
+                "value": "opencode/mimo-v2.6-flash-free",
+                "name": "opencode/MiMo-V2.6-Flash Free"
+              },
+              {
+                "value": "opencode/muse-ember-1.1-free",
+                "name": "opencode/Muse Ember 1.1 Free"
+              },
+              {
+                "value": "opencode/nemotron-3.5-lightning-free",
+                "name": "opencode/Nemotron 3.5 Lightning Free"
+              },
+              {
+                "value": "opencode/nemotron-3.5-super-vl-free",
+                "name": "opencode/Nemotron 3.5 Super VL Free"
+              },
+              {
+                "value": "opencode/subq-savant-1.4-free",
+                "name": "opencode/SubQ Savant 1.4 Free"
+              },
+              {
+                "value": "opencode/tidepool-alpha-free",
+                "name": "opencode/Tidepool Alpha Free"
+              }
+            ]
+          },
+          {
+            "id": "effort",
+            "name": "Effort",
+            "description": "Available effort levels for this model",
+            "category": "thought_level",
+            "type": "select",
+            "currentValue": "default",
+            "options": [
+              {
+                "value": "minimal",
+                "name": "Minimal"
+              },
+              {
+                "value": "low",
+                "name": "Low"
+              },
+              {
+                "value": "medium",
+                "name": "Medium"
+              },
+              {
+                "value": "high",
+                "name": "High"
+              },
+              {
+                "value": "default",
+                "name": "Default"
+              }
+            ]
+          },
+          {
+            "id": "mode",
+            "name": "Session Mode",
+            "category": "mode",
+            "type": "select",
+            "currentValue": "build",
+            "options": [
+              {
+                "value": "build",
+                "name": "Build",
+                "description": "The default agent. Executes tools based on configured permissions."
+              },
+              {
+                "value": "plan",
+                "name": "Plan",
+                "description": "Read-only agent for exploring the codebase and planning work before implementation."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "prompt": {
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "error": {
+          "code": -32603,
+          "message": "Internal error: Provider request failed with HTTP 400: [{\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Missing or invalid Authorization header.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n]",
+          "data": {
+            "service": "session",
+            "errorName": "provider.invalid-request"
+          }
+        }
+      },
+      "updateKinds": [
+        "available_commands_update"
+      ]
+    },
+    "session_load": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "result": {
+        "configOptions": [
+          {
+            "id": "model",
+            "name": "Model",
+            "category": "model",
+            "type": "select",
+            "currentValue": "google/gemini-3.5-flash-lite",
+            "options": [
+              {
+                "value": "google/deep-research-max-preview-04-2026",
+                "name": "google/Deep Research Max Preview (Apr-21-2026)"
+              },
+              {
+                "value": "google/deep-research-preview-04-2026",
+                "name": "google/Deep Research Preview (Apr-21-2026)"
+              },
+              {
+                "value": "google/gemini-2.5-flash-lite",
+                "name": "google/Gemini 2.5 Flash-Lite"
+              },
+              {
+                "value": "google/gemini-3-flash-preview",
+                "name": "google/Gemini 3 Flash Preview"
+              },
+              {
+                "value": "google/gemini-3.1-pro-preview",
+                "name": "google/Gemini 3.1 Pro Preview"
+              },
+              {
+                "value": "google/gemini-3.1-pro-preview-customtools",
+                "name": "google/Gemini 3.1 Pro Preview Custom Tools"
+              },
+              {
+                "value": "google/gemini-3.5-flash-lite",
+                "name": "google/Gemini 3.5 Flash Lite"
+              },
+              {
+                "value": "google/gemini-3.6-flash",
+                "name": "google/Gemini 3.6 Flash"
+              },
+              {
+                "value": "google/gemini-3.8-flash",
+                "name": "google/Gemini 3.8 Flash"
+              },
+              {
+                "value": "google/gemini-4-carbon",
+                "name": "google/Gemini 4 Carbon"
+              },
+              {
+                "value": "google/gemini-4-hydrogen",
+                "name": "google/Gemini 4 Hydrogen"
+              },
+              {
+                "value": "google/gemini-4-neon",
+                "name": "google/Gemini 4 Neon"
+              },
+              {
+                "value": "google/gemini-flash-latest",
+                "name": "google/Gemini Flash Latest"
+              },
+              {
+                "value": "google/gemini-flash-lite-latest",
+                "name": "google/Gemini Flash-Lite Latest"
+              },
+              {
+                "value": "google/gemini-pro-latest",
+                "name": "google/Gemini Pro Latest"
+              },
+              {
+                "value": "google/gemini-robotics-er-2-preview",
+                "name": "google/Gemini Robotics-ER 2 Preview"
+              },
+              {
+                "value": "google/gemma-4-26b-a4b-it",
+                "name": "google/Gemma 4 26B A4B IT"
+              },
+              {
+                "value": "google/gemma-4-31b-it",
+                "name": "google/Gemma 4 31B IT"
+              },
+              {
+                "value": "opencode/big-pickle",
+                "name": "opencode/Big Pickle"
+              },
+              {
+                "value": "opencode/deepseek-v4.1-flash-free",
+                "name": "opencode/DeepSeek V4.1 Flash Free"
+              },
+              {
+                "value": "opencode/flint-v1.1-free",
+                "name": "opencode/Flint 1.1 Free"
+              },
+              {
+                "value": "opencode/hy4-flash-free",
+                "name": "opencode/Hy4 flash Free"
+              },
+              {
+                "value": "opencode/iceman-free",
+                "name": "opencode/Iceman Free"
+              },
+              {
+                "value": "opencode/mimo-v2.6-flash-free",
+                "name": "opencode/MiMo-V2.6-Flash Free"
+              },
+              {
+                "value": "opencode/muse-ember-1.1-free",
+                "name": "opencode/Muse Ember 1.1 Free"
+              },
+              {
+                "value": "opencode/nemotron-3.5-lightning-free",
+                "name": "opencode/Nemotron 3.5 Lightning Free"
+              },
+              {
+                "value": "opencode/nemotron-3.5-super-vl-free",
+                "name": "opencode/Nemotron 3.5 Super VL Free"
+              },
+              {
+                "value": "opencode/subq-savant-1.4-free",
+                "name": "opencode/SubQ Savant 1.4 Free"
+              },
+              {
+                "value": "opencode/tidepool-alpha-free",
+                "name": "opencode/Tidepool Alpha Free"
+              }
+            ]
+          },
+          {
+            "id": "effort",
+            "name": "Effort",
+            "description": "Available effort levels for this model",
+            "category": "thought_level",
+            "type": "select",
+            "currentValue": "default",
+            "options": [
+              {
+                "value": "minimal",
+                "name": "Minimal"
+              },
+              {
+                "value": "low",
+                "name": "Low"
+              },
+              {
+                "value": "medium",
+                "name": "Medium"
+              },
+              {
+                "value": "high",
+                "name": "High"
+              },
+              {
+                "value": "default",
+                "name": "Default"
+              }
+            ]
+          },
+          {
+            "id": "mode",
+            "name": "Session Mode",
+            "category": "mode",
+            "type": "select",
+            "currentValue": "build",
+            "options": [
+              {
+                "value": "build",
+                "name": "Build",
+                "description": "The default agent. Executes tools based on configured permissions."
+              },
+              {
+                "value": "plan",
+                "name": "Plan",
+                "description": "Read-only agent for exploring the codebase and planning work before implementation."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "permissions": []
+  },
+  "response": {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "error": {
+      "code": -32603,
+      "message": "Internal error: Provider request failed with HTTP 400: [{\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Missing or invalid Authorization header.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n]",
+      "data": {
+        "service": "session",
+        "errorName": "provider.invalid-request"
+      }
+    }
+  },
+  "updateKinds": [
+    "available_commands_update"
+  ],
+  "lines": [
+    {
+      "dir": "->",
+      "msg": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "initialize",
+        "params": {
+          "protocolVersion": 1,
+          "clientCapabilities": {
+            "fs": {
+              "readTextFile": false,
+              "writeTextFile": false
+            },
+            "terminal": false
+          },
+          "clientInfo": {
+            "name": "samura-spike",
+            "version": "0.0.1"
+          }
+        }
+      }
+    },
+    {
+      "dir": "<-",
+      "msg": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "protocolVersion": 1,
+          "agentCapabilities": {
+            "loadSession": true,
+            "mcpCapabilities": {
+              "http": true,
+              "sse": false
+            },
+            "promptCapabilities": {
+              "embeddedContext": true,
+              "image": true
+            },
+            "sessionCapabilities": {
+              "additionalDirectories": {},
+              "close": {},
+              "delete": {},
+              "fork": {},
+              "list": {},
+              "resume": {}
+            },
+            "_meta": {
+              "opencode/child-session-updates": true
+            }
+          },
+          "authMethods": [
+            {
+              "description": "Run `opencode auth login` in the terminal",
+              "name": "Login with opencode",
+              "id": "opencode-login"
+            }
+          ],
+          "_meta": {
+            "steering": {
+              "supported": true
+            }
+          },
+          "agentInfo": {
+            "name": "OpenCode",
+            "version": "2.3.2"
+          }
+        }
+      }
+    },
+    {
+      "dir": "->",
+      "msg": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "method": "session/new",
+        "params": {
+          "cwd": "/data/data/com.termux/files/home/.cache/samura-spike-bionic/home-noauth/tmp-acp-spike",
+          "mcpServers": []
+        }
+      }
+    },
+    {
+      "dir": "<-",
+      "msg": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "result": {
+          "sessionId": "ses_d8fd04ddaffeDITL56pF8iIoWX",
+          "configOptions": [
+            {
+              "id": "model",
+              "name": "Model",
+              "category": "model",
+              "type": "select",
+              "currentValue": "google/gemini-3.5-flash-lite",
+              "options": [
+                {
+                  "value": "google/deep-research-max-preview-04-2026",
+                  "name": "google/Deep Research Max Preview (Apr-21-2026)"
+                },
+                {
+                  "value": "google/deep-research-preview-04-2026",
+                  "name": "google/Deep Research Preview (Apr-21-2026)"
+                },
+                {
+                  "value": "google/gemini-2.5-flash-lite",
+                  "name": "google/Gemini 2.5 Flash-Lite"
+                },
+                {
+                  "value": "google/gemini-3-flash-preview",
+                  "name": "google/Gemini 3 Flash Preview"
+                },
+                {
+                  "value": "google/gemini-3.1-pro-preview",
+                  "name": "google/Gemini 3.1 Pro Preview"
+                },
+                {
+                  "value": "google/gemini-3.1-pro-preview-customtools",
+                  "name": "google/Gemini 3.1 Pro Preview Custom Tools"
+                },
+                {
+                  "value": "google/gemini-3.5-flash-lite",
+                  "name": "google/Gemini 3.5 Flash Lite"
+                },
+                {
+                  "value": "google/gemini-3.6-flash",
+                  "name": "google/Gemini 3.6 Flash"
+                },
+                {
+                  "value": "google/gemini-3.8-flash",
+                  "name": "google/Gemini 3.8 Flash"
+                },
+                {
+                  "value": "google/gemini-4-carbon",
+                  "name": "google/Gemini 4 Carbon"
+                },
+                {
+                  "value": "google/gemini-4-hydrogen",
+                  "name": "google/Gemini 4 Hydrogen"
+                },
+                {
+                  "value": "google/gemini-4-neon",
+                  "name": "google/Gemini 4 Neon"
+                },
+                {
+                  "value": "google/gemini-flash-latest",
+                  "name": "google/Gemini Flash Latest"
+                },
+                {
+                  "value": "google/gemini-flash-lite-latest",
+                  "name": "google/Gemini Flash-Lite Latest"
+                },
+                {
+                  "value": "google/gemini-pro-latest",
+                  "name": "google/Gemini Pro Latest"
+                },
+                {
+                  "value": "google/gemini-robotics-er-2-preview",
+                  "name": "google/Gemini Robotics-ER 2 Preview"
+                },
+                {
+                  "value": "google/gemma-4-26b-a4b-it",
+                  "name": "google/Gemma 4 26B A4B IT"
+                },
+                {
+                  "value": "google/gemma-4-31b-it",
+                  "name": "google/Gemma 4 31B IT"
+                },
+                {
+                  "value": "opencode/big-pickle",
+                  "name": "opencode/Big Pickle"
+                },
+                {
+                  "value": "opencode/deepseek-v4.1-flash-free",
+                  "name": "opencode/DeepSeek V4.1 Flash Free"
+                },
+                {
+                  "value": "opencode/flint-v1.1-free",
+                  "name": "opencode/Flint 1.1 Free"
+                },
+                {
+                  "value": "opencode/hy4-flash-free",
+                  "name": "opencode/Hy4 flash Free"
+                },
+                {
+                  "value": "opencode/iceman-free",
+                  "name": "opencode/Iceman Free"
+                },
+                {
+                  "value": "opencode/mimo-v2.6-flash-free",
+                  "name": "opencode/MiMo-V2.6-Flash Free"
+                },
+                {
+                  "value": "opencode/muse-ember-1.1-free",
+                  "name": "opencode/Muse Ember 1.1 Free"
+                },
+                {
+                  "value": "opencode/nemotron-3.5-lightning-free",
+                  "name": "opencode/Nemotron 3.5 Lightning Free"
+                },
+                {
+                  "value": "opencode/nemotron-3.5-super-vl-free",
+                  "name": "opencode/Nemotron 3.5 Super VL Free"
+                },
+                {
+                  "value": "opencode/subq-savant-1.4-free",
+                  "name": "opencode/SubQ Savant 1.4 Free"
+                },
+                {
+                  "value": "opencode/tidepool-alpha-free",
+                  "name": "opencode/Tidepool Alpha Free"
+                }
+              ]
+            },
+            {
+              "id": "effort",
+              "name": "Effort",
+              "description": "Available effort levels for this model",
+              "category": "thought_level",
+              "type": "select",
+              "currentValue": "default",
+              "options": [
+                {
+                  "value": "minimal",
+                  "name": "Minimal"
+                },
+                {
+                  "value": "low",
+                  "name": "Low"
+                },
+                {
+                  "value": "medium",
+                  "name": "Medium"
+                },
+                {
+                  "value": "high",
+                  "name": "High"
+                },
+                {
+                  "value": "default",
+                  "name": "Default"
+                }
+              ]
+            },
+            {
+              "id": "mode",
+              "name": "Session Mode",
+              "category": "mode",
+              "type": "select",
+              "currentValue": "build",
+              "options": [
+                {
+                  "value": "build",
+                  "name": "Build",
+                  "description": "The default agent. Executes tools based on configured permissions."
+                },
+                {
+                  "value": "plan",
+                  "name": "Plan",
+                  "description": "Read-only agent for exploring the codebase and planning work before implementation."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dir": "->",
+      "msg": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "method": "session/prompt",
+        "params": {
+          "sessionId": "ses_d8fd04ddaffeDITL56pF8iIoWX",
+          "prompt": [
+            {
+              "type": "text",
+              "text": "Reply with exactly: hi"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dir": "<-",
+      "msg": {
+        "jsonrpc": "2.0",
+        "method": "session/update",
+        "params": {
+          "sessionId": "ses_d8fd04ddaffeDITL56pF8iIoWX",
+          "update": {
+            "sessionUpdate": "available_commands_update",
+            "availableCommands": [
+              {
+                "name": "init",
+                "description": "guided AGENTS.md setup"
+              },
+              {
+                "name": "review",
+                "description": "review changes [commit|branch|pr], defaults to uncommitted"
+              },
+              {
+                "name": "goal",
+                "description": "keep working until an objective is met [pause|resume|clear]"
+              },
+              {
+                "name": "compact",
+                "description": "Compact the session"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "dir": "<-",
+      "msg": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "error": {
+          "code": -32603,
+          "message": "Internal error: Provider request failed with HTTP 400: [{\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Missing or invalid Authorization header.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n]",
+          "data": {
+            "service": "session",
+            "errorName": "provider.invalid-request"
+          }
+        }
+      }
+    },
+    {
+      "dir": "->",
+      "msg": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "method": "session/load",
+        "params": {
+          "sessionId": "ses_d8fd04ddaffeDITL56pF8iIoWX",
+          "cwd": "/data/data/com.termux/files/home/.cache/samura-spike-bionic/home-noauth/tmp-acp-spike",
+          "mcpServers": []
+        }
+      }
+    },
+    {
+      "dir": "<-",
+      "msg": {
+        "jsonrpc": "2.0",
+        "method": "session/update",
+        "params": {
+          "sessionId": "ses_d8fd04ddaffeDITL56pF8iIoWX",
+          "update": {
+            "sessionUpdate": "user_message_chunk",
+            "messageId": "msg_2702fb2ba001SQ51laD5EEPOox",
+            "content": {
+              "type": "text",
+              "text": "Reply with exactly: hi"
+            }
+          }
+        }
+      }
+    },
+    {
+      "dir": "<-",
+      "msg": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "result": {
+          "configOptions": [
+            {
+              "id": "model",
+              "name": "Model",
+              "category": "model",
+              "type": "select",
+              "currentValue": "google/gemini-3.5-flash-lite",
+              "options": [
+                {
+                  "value": "google/deep-research-max-preview-04-2026",
+                  "name": "google/Deep Research Max Preview (Apr-21-2026)"
+                },
+                {
+                  "value": "google/deep-research-preview-04-2026",
+                  "name": "google/Deep Research Preview (Apr-21-2026)"
+                },
+                {
+                  "value": "google/gemini-2.5-flash-lite",
+                  "name": "google/Gemini 2.5 Flash-Lite"
+                },
+                {
+                  "value": "google/gemini-3-flash-preview",
+                  "name": "google/Gemini 3 Flash Preview"
+                },
+                {
+                  "value": "google/gemini-3.1-pro-preview",
+                  "name": "google/Gemini 3.1 Pro Preview"
+                },
+                {
+                  "value": "google/gemini-3.1-pro-preview-customtools",
+                  "name": "google/Gemini 3.1 Pro Preview Custom Tools"
+                },
+                {
+                  "value": "google/gemini-3.5-flash-lite",
+                  "name": "google/Gemini 3.5 Flash Lite"
+                },
+                {
+                  "value": "google/gemini-3.6-flash",
+                  "name": "google/Gemini 3.6 Flash"
+                },
+                {
+                  "value": "google/gemini-3.8-flash",
+                  "name": "google/Gemini 3.8 Flash"
+                },
+                {
+                  "value": "google/gemini-4-carbon",
+                  "name": "google/Gemini 4 Carbon"
+                },
+                {
+                  "value": "google/gemini-4-hydrogen",
+                  "name": "google/Gemini 4 Hydrogen"
+                },
+                {
+                  "value": "google/gemini-4-neon",
+                  "name": "google/Gemini 4 Neon"
+                },
+                {
+                  "value": "google/gemini-flash-latest",
+                  "name": "google/Gemini Flash Latest"
+                },
+                {
+                  "value": "google/gemini-flash-lite-latest",
+                  "name": "google/Gemini Flash-Lite Latest"
+                },
+                {
+                  "value": "google/gemini-pro-latest",
+                  "name": "google/Gemini Pro Latest"
+                },
+                {
+                  "value": "google/gemini-robotics-er-2-preview",
+                  "name": "google/Gemini Robotics-ER 2 Preview"
+                },
+                {
+                  "value": "google/gemma-4-26b-a4b-it",
+                  "name": "google/Gemma 4 26B A4B IT"
+                },
+                {
+                  "value": "google/gemma-4-31b-it",
+                  "name": "google/Gemma 4 31B IT"
+                },
+                {
+                  "value": "opencode/big-pickle",
+                  "name": "opencode/Big Pickle"
+                },
+                {
+                  "value": "opencode/deepseek-v4.1-flash-free",
+                  "name": "opencode/DeepSeek V4.1 Flash Free"
+                },
+                {
+                  "value": "opencode/flint-v1.1-free",
+                  "name": "opencode/Flint 1.1 Free"
+                },
+                {
+                  "value": "opencode/hy4-flash-free",
+                  "name": "opencode/Hy4 flash Free"
+                },
+                {
+                  "value": "opencode/iceman-free",
+                  "name": "opencode/Iceman Free"
+                },
+                {
+                  "value": "opencode/mimo-v2.6-flash-free",
+                  "name": "opencode/MiMo-V2.6-Flash Free"
+                },
+                {
+                  "value": "opencode/muse-ember-1.1-free",
+                  "name": "opencode/Muse Ember 1.1 Free"
+                },
+                {
+                  "value": "opencode/nemotron-3.5-lightning-free",
+                  "name": "opencode/Nemotron 3.5 Lightning Free"
+                },
+                {
+                  "value": "opencode/nemotron-3.5-super-vl-free",
+                  "name": "opencode/Nemotron 3.5 Super VL Free"
+                },
+                {
+                  "value": "opencode/subq-savant-1.4-free",
+                  "name": "opencode/SubQ Savant 1.4 Free"
+                },
+                {
+                  "value": "opencode/tidepool-alpha-free",
+                  "name": "opencode/Tidepool Alpha Free"
+                }
+              ]
+            },
+            {
+              "id": "effort",
+              "name": "Effort",
+              "description": "Available effort levels for this model",
+              "category": "thought_level",
+              "type": "select",
+              "currentValue": "default",
+              "options": [
+                {
+                  "value": "minimal",
+                  "name": "Minimal"
+                },
+                {
+                  "value": "low",
+                  "name": "Low"
+                },
+                {
+                  "value": "medium",
+                  "name": "Medium"
+                },
+                {
+                  "value": "high",
+                  "name": "High"
+                },
+                {
+                  "value": "default",
+                  "name": "Default"
+                }
+              ]
+            },
+            {
+              "id": "mode",
+              "name": "Session Mode",
+              "category": "mode",
+              "type": "select",
+              "currentValue": "build",
+              "options": [
+                {
+                  "value": "build",
+                  "name": "Build",
+                  "description": "The default agent. Executes tools based on configured permissions."
+                },
+                {
+                  "value": "plan",
+                  "name": "Plan",
+                  "description": "Read-only agent for exploring the codebase and planning work before implementation."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "permissions": []
+}

@@ -1,0 +1,368 @@
+{
+  "muslSession": "ses_d933b90dfffePfmKySLvkFtYI9",
+  "response": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "result": {
+      "configOptions": [
+        {
+          "id": "model",
+          "name": "Model",
+          "category": "model",
+          "type": "select",
+          "currentValue": "opencode/big-pickle",
+          "options": [
+            {
+              "value": "opencode/big-pickle",
+              "name": "opencode/Big Pickle"
+            },
+            {
+              "value": "opencode/deepseek-v4.1-flash-free",
+              "name": "opencode/DeepSeek V4.1 Flash Free"
+            },
+            {
+              "value": "opencode/flint-v1.1-free",
+              "name": "opencode/Flint 1.1 Free"
+            },
+            {
+              "value": "opencode/hy4-flash-free",
+              "name": "opencode/Hy4 flash Free"
+            },
+            {
+              "value": "opencode/iceman-free",
+              "name": "opencode/Iceman Free"
+            },
+            {
+              "value": "opencode/mimo-v2.6-flash-free",
+              "name": "opencode/MiMo-V2.6-Flash Free"
+            },
+            {
+              "value": "opencode/muse-ember-1.1-free",
+              "name": "opencode/Muse Ember 1.1 Free"
+            },
+            {
+              "value": "opencode/nemotron-3.5-lightning-free",
+              "name": "opencode/Nemotron 3.5 Lightning Free"
+            },
+            {
+              "value": "opencode/nemotron-3.5-super-vl-free",
+              "name": "opencode/Nemotron 3.5 Super VL Free"
+            },
+            {
+              "value": "opencode/subq-savant-1.4-free",
+              "name": "opencode/SubQ Savant 1.4 Free"
+            },
+            {
+              "value": "opencode/tidepool-alpha-free",
+              "name": "opencode/Tidepool Alpha Free"
+            }
+          ]
+        },
+        {
+          "id": "mode",
+          "name": "Session Mode",
+          "category": "mode",
+          "type": "select",
+          "currentValue": "build",
+          "options": [
+            {
+              "value": "build",
+              "name": "Build",
+              "description": "The default agent. Executes tools based on configured permissions."
+            },
+            {
+              "value": "plan",
+              "name": "Plan",
+              "description": "Read-only agent for exploring the codebase and planning work before implementation."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "lines": [
+    {
+      "dir": "->",
+      "msg": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "initialize",
+        "params": {
+          "protocolVersion": 1,
+          "clientCapabilities": {
+            "fs": {
+              "readTextFile": false,
+              "writeTextFile": false
+            },
+            "terminal": false
+          },
+          "clientInfo": {
+            "name": "samura-spike",
+            "version": "0.0.1"
+          }
+        }
+      }
+    },
+    {
+      "dir": "<-",
+      "msg": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "protocolVersion": 1,
+          "agentCapabilities": {
+            "loadSession": true,
+            "mcpCapabilities": {
+              "http": true,
+              "sse": false
+            },
+            "promptCapabilities": {
+              "embeddedContext": true,
+              "image": true
+            },
+            "sessionCapabilities": {
+              "additionalDirectories": {},
+              "close": {},
+              "delete": {},
+              "fork": {},
+              "list": {},
+              "resume": {}
+            },
+            "_meta": {
+              "opencode/child-session-updates": true
+            }
+          },
+          "authMethods": [
+            {
+              "description": "Run `opencode auth login` in the terminal",
+              "name": "Login with opencode",
+              "id": "opencode-login"
+            }
+          ],
+          "_meta": {
+            "steering": {
+              "supported": true
+            }
+          },
+          "agentInfo": {
+            "name": "OpenCode",
+            "version": "2.3.2"
+          }
+        }
+      }
+    },
+    {
+      "dir": "->",
+      "msg": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "method": "session/load",
+        "params": {
+          "sessionId": "ses_d933b90dfffePfmKySLvkFtYI9",
+          "cwd": "/data/data/com.termux/files/home/.samura-spike-unauth/tmp-acp-spike",
+          "mcpServers": []
+        }
+      }
+    },
+    {
+      "dir": "<-",
+      "msg": {
+        "jsonrpc": "2.0",
+        "method": "session/update",
+        "params": {
+          "sessionId": "ses_d933b90dfffePfmKySLvkFtYI9",
+          "update": {
+            "sessionUpdate": "user_message_chunk",
+            "messageId": "msg_26cc46fbe001dd3AbBxgKcMrFa",
+            "content": {
+              "type": "text",
+              "text": "Use the bash tool to run exactly this command: echo hi-from-spike. Then reply with the output."
+            }
+          }
+        }
+      }
+    },
+    {
+      "dir": "<-",
+      "msg": {
+        "jsonrpc": "2.0",
+        "method": "session/update",
+        "params": {
+          "sessionId": "ses_d933b90dfffePfmKySLvkFtYI9",
+          "update": {
+            "sessionUpdate": "agent_thought_chunk",
+            "messageId": "msg_26cc470d9001FX55CKX4MFSh0B:reasoning:0",
+            "content": {
+              "type": "text",
+              "text": "The user wants me to run a specific bash command. I have a shell tool (not \"bash\"), but that's the mechanism. Let me run it exactly."
+            }
+          }
+        }
+      }
+    },
+    {
+      "dir": "<-",
+      "msg": {
+        "jsonrpc": "2.0",
+        "method": "session/update",
+        "params": {
+          "sessionId": "ses_d933b90dfffePfmKySLvkFtYI9",
+          "update": {
+            "sessionUpdate": "tool_call",
+            "toolCallId": "call_c70157e6083e433d993512af",
+            "name": "shell",
+            "title": "echo hi-from-spike",
+            "kind": "execute",
+            "status": "pending",
+            "locations": [
+              {
+                "path": "/data/data/com.termux/files/home/.samura-spike-unauth/tmp-acp-spike"
+              }
+            ],
+            "rawInput": {
+              "command": "echo hi-from-spike",
+              "cwd": "/data/data/com.termux/files/home/.samura-spike-unauth/tmp-acp-spike"
+            }
+          }
+        }
+      }
+    },
+    {
+      "dir": "<-",
+      "msg": {
+        "jsonrpc": "2.0",
+        "method": "session/update",
+        "params": {
+          "sessionId": "ses_d933b90dfffePfmKySLvkFtYI9",
+          "update": {
+            "sessionUpdate": "tool_call_update",
+            "toolCallId": "call_c70157e6083e433d993512af",
+            "status": "completed",
+            "locations": [
+              {
+                "path": "/data/data/com.termux/files/home/.samura-spike-unauth/tmp-acp-spike"
+              }
+            ],
+            "content": [
+              {
+                "type": "content",
+                "content": {
+                  "type": "text",
+                  "text": "hi-from-spike\n"
+                }
+              }
+            ],
+            "rawOutput": {
+              "metadata": {
+                "status": "completed",
+                "truncated": false,
+                "exit": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "dir": "<-",
+      "msg": {
+        "jsonrpc": "2.0",
+        "method": "session/update",
+        "params": {
+          "sessionId": "ses_d933b90dfffePfmKySLvkFtYI9",
+          "update": {
+            "sessionUpdate": "agent_message_chunk",
+            "messageId": "msg_26cc47c28001fM5fTv5H3FWqJT",
+            "content": {
+              "type": "text",
+              "text": "Output:\n\n```\nhi-from-spike\n```"
+            }
+          }
+        }
+      }
+    },
+    {
+      "dir": "<-",
+      "msg": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "result": {
+          "configOptions": [
+            {
+              "id": "model",
+              "name": "Model",
+              "category": "model",
+              "type": "select",
+              "currentValue": "opencode/big-pickle",
+              "options": [
+                {
+                  "value": "opencode/big-pickle",
+                  "name": "opencode/Big Pickle"
+                },
+                {
+                  "value": "opencode/deepseek-v4.1-flash-free",
+                  "name": "opencode/DeepSeek V4.1 Flash Free"
+                },
+                {
+                  "value": "opencode/flint-v1.1-free",
+                  "name": "opencode/Flint 1.1 Free"
+                },
+                {
+                  "value": "opencode/hy4-flash-free",
+                  "name": "opencode/Hy4 flash Free"
+                },
+                {
+                  "value": "opencode/iceman-free",
+                  "name": "opencode/Iceman Free"
+                },
+                {
+                  "value": "opencode/mimo-v2.6-flash-free",
+                  "name": "opencode/MiMo-V2.6-Flash Free"
+                },
+                {
+                  "value": "opencode/muse-ember-1.1-free",
+                  "name": "opencode/Muse Ember 1.1 Free"
+                },
+                {
+                  "value": "opencode/nemotron-3.5-lightning-free",
+                  "name": "opencode/Nemotron 3.5 Lightning Free"
+                },
+                {
+                  "value": "opencode/nemotron-3.5-super-vl-free",
+                  "name": "opencode/Nemotron 3.5 Super VL Free"
+                },
+                {
+                  "value": "opencode/subq-savant-1.4-free",
+                  "name": "opencode/SubQ Savant 1.4 Free"
+                },
+                {
+                  "value": "opencode/tidepool-alpha-free",
+                  "name": "opencode/Tidepool Alpha Free"
+                }
+              ]
+            },
+            {
+              "id": "mode",
+              "name": "Session Mode",
+              "category": "mode",
+              "type": "select",
+              "currentValue": "build",
+              "options": [
+                {
+                  "value": "build",
+                  "name": "Build",
+                  "description": "The default agent. Executes tools based on configured permissions."
+                },
+                {
+                  "value": "plan",
+                  "name": "Plan",
+                  "description": "Read-only agent for exploring the codebase and planning work before implementation."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
