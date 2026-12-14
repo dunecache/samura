@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Quiet Terminal</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1d1c18;--raise:#27261f;--line:#35332b;--ink:#e2dfd2;--mute:#9b978a;--leaf:#a3b588;--leaf-ink:#1d1c18;--clay:#d0a868;--bad:#d58a7c}
+:root[data-theme=light]{--bg:#f3f1ea;--raise:#e8e5da;--line:#d8d4c6;--ink:#2b2a24;--mute:#6b685d;--leaf:#566a43;--leaf-ink:#f8f7f2;--clay:#8a6423;--bad:#9e4a3d}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:#12110f;font:400 14px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;display:grid;place-items:center;min-height:100dvh}
+button,input{font:inherit;color:inherit;background:none;border:0}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--leaf);outline-offset:2px}
+.app{width:100%;max-width:412px;height:100dvh;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;position:relative;overflow:hidden}
+@media(min-width:500px){.app{height:min(880px,94vh);border-radius:28px;border:1px solid #35332b}}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mono,pre,code{font-family:"JetBrains Mono",monospace;font-size:12px}
+
+header{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 10px 10px}
+.icon{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;flex:none}
+.icon:active{background:var(--raise)}
+.title{flex:1;min-width:0}
+h1{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.title p{font-size:12px;color:var(--mute)}
+.ring{position:relative}
+.ring svg{width:38px;height:38px;transform:rotate(-90deg)}
+.ring circle{stroke-width:3}
+.ring b{position:absolute;font-size:10.5px;font-weight:600}
+
+main{flex:1;overflow-y:auto;padding:8px 18px 20px;scrollbar-width:none}
+details>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;color:var(--mute)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-left:auto;transition:transform .2s;flex:none}
+details[open]>summary::after{transform:rotate(225deg)}
+pre{background:var(--raise);border-radius:12px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--mute);margin-bottom:8px}
+pre em{font-style:normal;color:var(--ink)}
+
+h2{font-size:21px;font-weight:500;line-height:1.3;margin:18px 0 4px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin-bottom:22px}
+ol{list-style:none}
+li{position:relative;padding:0 0 22px 30px}
+li::before{content:"";position:absolute;left:4px;top:6px;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--mute);background:var(--bg)}
+li::after{content:"";position:absolute;left:9.5px;top:22px;bottom:2px;width:1px;background:var(--line)}
+li:last-child::after{display:none}
+li strong{display:block;font-weight:600}
+li p{color:var(--mute)}
+li.bad::before{background:var(--bad);border-color:var(--bad)}
+li.done::before{background:var(--leaf);border-color:var(--leaf)}
+li.part::before{background:linear-gradient(90deg,var(--clay) 50%,var(--bg) 50%);border-color:var(--clay)}
+li.now::before{border-color:var(--leaf);background:var(--leaf);animation:breathe 3.2s ease-in-out infinite}
+li.now.stopped::before{animation:none;background:var(--bg);border-color:var(--clay)}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--leaf) 22%,transparent)}}
+.acts{display:flex;gap:8px;margin-top:10px}
+.pill{min-height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);font-weight:500}
+.pill.fill{background:var(--leaf);border-color:var(--leaf);color:var(--leaf-ink)}
+.sent{background:var(--raise);border-radius:18px 18px 4px 18px;padding:10px 14px;margin:8px 0 8px 40px;overflow-wrap:anywhere}
+
+footer{padding:0 10px calc(8px + env(safe-area-inset-bottom))}
+.composer{background:var(--raise);border-radius:22px;padding:6px 6px 6px 16px}
+.row{display:flex;align-items:center;gap:6px}
+#input{flex:1;min-width:0;height:44px;outline:0;font-size:15px}
+#input::placeholder{color:var(--mute)}
+#go{width:44px;height:44px;border-radius:16px;background:var(--leaf);color:var(--leaf-ink);display:grid;place-items:center;flex:none}
+.chips{margin-left:-8px}
+.chip{min-height:36px;padding:0 9px;border-radius:12px;color:var(--mute);font-size:12.5px;white-space:nowrap}
+.chip.mode{color:var(--leaf);font-weight:600}
+.chip.effort{color:var(--clay);font-weight:600}
+.slash{display:none;gap:6px;padding:0 0 8px;overflow-x:auto}
+.slash.show{display:flex}
+.slash button{background:var(--raise);border-radius:12px;padding:8px 12px;font-family:"JetBrains Mono",monospace;font-size:12px;flex:none}
+.keys{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-top:6px}
+.keys button{height:40px;border-radius:10px;font:500 12px "JetBrains Mono",monospace;color:var(--mute)}
+.keys button:active{background:var(--raise);color:var(--ink)}
+.keys .on{background:var(--leaf);color:var(--leaf-ink)}
+.keys .x{display:none}
+.keys.open .x{display:block}
+
+.scrim{position:absolute;inset:0;background:#0008;opacity:0;pointer-events:none;transition:opacity .25s;z-index:2}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:82%;overflow:auto;background:var(--bg);border-top:1px solid var(--line);border-radius:28px 28px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);visibility:hidden;transition:transform .3s ease,visibility .3s;z-index:3}
+.sheet.show{transform:none;visibility:visible}
+.scrim.show{opacity:1;pointer-events:auto}
+.sheet h3{font-size:17px;font-weight:600;margin-bottom:10px}
+.item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:58px;padding:8px 12px;border-radius:16px}
+.item[aria-current=true]{background:var(--raise)}
+.item small{display:block;color:var(--mute);font-size:12px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--line);flex:none}
+.dot.live{background:var(--leaf)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.bar{height:8px;border-radius:4px;background:var(--raise);overflow:hidden;margin:14px 0 10px}
+.bar i{display:block;height:100%;width:84%;background:var(--clay)}
+.toast{position:absolute;left:50%;top:76px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:20px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;z-index:4}
+.toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <button class="icon" data-sheet="sessions" aria-label="Sessions"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h10"/></svg></button>
+  <div class="title"><h1 id="name">Rust execution supervisor</h1><p id="status">1 subagent working</p></div>
+  <button class="icon ring" data-sheet="context" aria-label="Context 84 percent full">
+    <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" style="stroke:var(--line)"/><circle cx="18" cy="18" r="15" pathLength="100" stroke-dasharray="84 100" style="stroke:var(--clay)"/></svg><b>84</b>
+  </button>
+</header>
+
+<main id="log">
+  <details>
+    <summary>Earlier: 5 commits sent for review</summary>
+<pre><em>b6c02072f</em> feat(supervisor): MCP management endpoints and prompts/resources
+<em>c820dfaf0</em> fix(supervisor): MCP subagent admission, codemode catalog, watcher rebind, sync teardown
+<em>30225ba81</em> feat(supervisor): MCP tools in registry with gated dispatch</pre>
+  </details>
+
+  <h2>MCP management endpoints</h2>
+  <p class="sub">Task 3. One issue left to fix.</p>
+  <ol>
+    <li class="bad"><strong>Review failed the spec</strong><p>Database overrides were not replayed on restart.</p></li>
+    <li class="done"><strong>Fix round 1</strong><p>Persistence and refresh, 1 commit.</p>
+      <details><summary class="mono">review package, 32,639 bytes</summary><pre><em>b6c02072f..ad13bca77</em>
+.superpowers/sdd/2026-12-12-mcp-host/</pre></details></li>
+    <li class="part"><strong>Re-review found one new issue</strong><p>Everything else is addressed. The proxy check confuses <code>is_dead</code> with a refresh kill.</p></li>
+    <li class="now" id="now"><strong id="nowTitle">Fix round 2 is running</strong><p>Adding a dedicated refresh-killed flag.</p>
+      <div class="acts"><button class="pill" id="bg">Run in background</button><button class="pill" id="stop">Stop</button></div></li>
+  </ol>
+  <details>
+    <summary>Shell activity</summary>
+<pre>$ <em>cat >> $WS/progress.md</em>   ok
+$ <em>bash …/review-package</em>    wrote diff
+$ <em>cat >> $WS/progress.md</em>   ok</pre>
+  </details>
+</main>
+
+<footer>
+  <div class="slash" id="slash"><button>/compact</button><button>/new</button><button>/models</button><button>/undo</button></div>
+  <form class="composer" id="form">
+    <div class="row"><input id="input" placeholder="Add a note for the agent" autocomplete="off" aria-label="Message">
+      <button id="go" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div>
+    <div class="row chips">
+      <button type="button" class="chip mode" id="mode">Build</button>
+      <button type="button" class="chip" data-toast="Model picker opens here">Muse Ember 1.1 Free</button>
+      <button type="button" class="chip effort" id="effort">max</button>
+    </div>
+  </form>
+  <div class="keys" id="keys">
+    <button>esc</button><button>tab</button><button data-latch>ctrl</button><button>/</button><button>↑</button><button>↓</button><button id="more" aria-label="More keys" aria-expanded="false">•••</button>
+    <button class="x" data-latch>alt</button><button class="x" data-latch>shift</button><button class="x">—</button><button class="x">home</button><button class="x">←</button><button class="x">→</button><button class="x">end</button>
+    <button class="x">pgup</button><button class="x">pgdn</button>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<section class="sheet" id="sessions" aria-label="Sessions">
+  <h3>Sessions</h3>
+  <button class="item" aria-current="true" data-name="Rust execution supervisor"><i class="dot live"></i><span>Rust execution supervisor<small>Session 1, working</small></span></button>
+  <button class="item" data-name="Phron Android project"><i class="dot"></i><span>Phron Android project<small>Session 5, initialization</small></span></button>
+  <details><summary>3 untitled shells</summary>
+    <button class="item"><i class="dot"></i>Shell 2</button><button class="item"><i class="dot"></i>Shell 3</button><button class="item"><i class="dot"></i>Shell 4</button></details>
+  <h3 style="margin-top:14px">Other tabs</h3>
+  <div class="tabs"><button class="pill" data-toast="Opened Codebase">Codebase</button><button class="pill" data-toast="Opened Reducing">Reducing</button><button class="pill" data-toast="Opened Monorepo">Monorepo</button></div>
+  <div class="acts"><button class="pill fill" data-toast="New session started">New session</button><button class="pill" id="theme">Light theme</button><button class="pill" data-toast="Settings open here">Settings</button></div>
+</section>
+<section class="sheet" id="context" aria-label="Context">
+  <h3>Context is 84% full</h3>
+  <div class="bar"><i></i></div>
+  <p style="color:var(--mute)">883.7K tokens used, roughly 168K left. Compacting summarizes older messages to free space.</p>
+  <div class="acts"><button class="pill fill" data-toast="Compact will run after this step">Compact after this step</button></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+let timer;
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>e.classList.remove('show'),1800)}
+function close(){$$('.sheet,.scrim').forEach(e=>e.classList.remove('show'))}
+$$('[data-sheet]').forEach(b=>b.onclick=()=>{$('#'+b.dataset.sheet).classList.add('show');$('#scrim').classList.add('show')});
+$('#scrim').onclick=close;
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$$('[data-toast]').forEach(b=>b.onclick=()=>{close();toast(b.dataset.toast)});
+$$('[data-name]').forEach(b=>b.onclick=()=>{$$('[data-name]').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','true');close();toast('Switched to '+b.dataset.name)});
+$('#theme').onclick=e=>{const r=document.documentElement,l=r.dataset.theme==='dark';r.dataset.theme=l?'light':'dark';e.target.textContent=l?'Dark theme':'Light theme'};
+
+let running=true;
+$('#stop').onclick=e=>{running=!running;$('#now').classList.toggle('stopped',!running);
+  $('#nowTitle').textContent=running?'Fix round 2 is running':'Fix round 2 is stopped';
+  $('#status').textContent=running?'1 subagent working':'Stopped';
+  e.target.textContent=running?'Stop':'Resume'};
+$('#bg').onclick=()=>toast('Moved to background');
+$('#mode').onclick=e=>e.target.textContent=e.target.textContent==='Build'?'Plan':'Build';
+const efforts=['max','low','medium','high'];
+$('#effort').onclick=e=>e.target.textContent=efforts[(efforts.indexOf(e.target.textContent)+1)%4];
+
+const input=$('#input'), slash=$('#slash');
+const sync=()=>slash.classList.toggle('show',input.value.startsWith('/'));
+input.oninput=sync;
+$$('#slash button').forEach(b=>b.onclick=()=>{input.value=b.textContent;sync();input.focus()});
+$('#form').onsubmit=e=>{e.preventDefault();const v=input.value.trim();if(!v)return;
+  const d=document.createElement('div');d.className='sent';d.textContent=v;$('#log').append(d);
+  input.value='';sync();$('#log').scrollTop=1e6};
+
+$$('#keys button').forEach(b=>{
+  b.onpointerdown=e=>e.preventDefault();
+  b.onclick=()=>{
+    if(b.id==='more'){const o=$('#keys').classList.toggle('open');b.setAttribute('aria-expanded',o);return}
+    if(b.hasAttribute('data-latch')){b.classList.toggle('on');return}
+    if(b.textContent==='/'){input.value+='/';sync();input.focus();return}
+    const mods=[...$$('#keys .on')].map(x=>x.textContent);
+    toast([...mods,b.textContent].join(' + '));
+    $$('#keys .on').forEach(x=>x.classList.remove('on'));
+  }});
+</script>
+</body>
+</html>
