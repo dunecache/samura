@@ -1,0 +1,11 @@
+{
+  "jsonrpc": "2.0",
+  "id": 17,
+  "error": {
+    "code": -32602,
+    "message": "Invalid params: session not found: ses_d86d3996bffecZcO2nokXZ3IOC",
+    "data": {
+      "sessionId": "ses_d86d3996bffecZcO2nokXZ3IOC"
+    }
+  }
+}

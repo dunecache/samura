@@ -1,0 +1,25 @@
+{
+  "cwd": "/data/data/com.termux/files/usr/tmp/opencode/spike-config/home/tmp-acp-spike-config",
+  "withCwd": {
+    "jsonrpc": "2.0",
+    "id": 11,
+    "result": {
+      "sessions": [
+        {
+          "sessionId": "ses_d86d3a439ffeg3O4uw7252k0tH",
+          "cwd": "/data/data/com.termux/files/usr/tmp/opencode/spike-config/home/tmp-acp-spike-config",
+          "title": "Config-spike-ok reply",
+          "updatedAt": "2026-12-15T10:08:02.566Z"
+        }
+      ],
+      "nextCursor": "eyJvcmRlciI6ImRlc2MiLCJkaXJlY3RvcnkiOiIvZGF0YS9kYXRhL2NvbS50ZXJtdXgvZmlsZXMvdXNyL3RtcC9vcGVuY29kZS9zcGlrZS1jb25maWcvaG9tZS90bXAtYWNwLXNwaWtlLWNvbmZpZyIsImFuY2hvciI6eyJpZCI6InNlc19kODZkM2E0MzlmZmVnM080dXc3MjUyazB0SCIsInRpbWUiOjE3OTczMjkyODI1NjYsImRpcmVjdGlvbiI6Im5leHQifX0"
+    }
+  },
+  "badCwd": {
+    "jsonrpc": "2.0",
+    "id": 12,
+    "result": {
+      "sessions": []
+    }
+  }
+}

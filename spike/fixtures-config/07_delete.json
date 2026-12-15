@@ -1,0 +1,13 @@
+{
+  "request": {
+    "method": "session/delete",
+    "params": {
+      "sessionId": "ses_d86d3996bffecZcO2nokXZ3IOC"
+    }
+  },
+  "response": {
+    "jsonrpc": "2.0",
+    "id": 15,
+    "result": {}
+  }
+}

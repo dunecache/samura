@@ -1,0 +1,27 @@
+{
+  "variantsTried": [
+    {}
+  ],
+  "paramsWorked": {},
+  "response": {
+    "jsonrpc": "2.0",
+    "id": 14,
+    "result": {
+      "sessions": [
+        {
+          "sessionId": "ses_d86d3996bffecZcO2nokXZ3IOC",
+          "cwd": "/data/data/com.termux/files/usr/tmp/opencode/spike-config/home/tmp-acp-spike-config",
+          "title": "New session - 2026-12-15T10:08:02.722Z",
+          "updatedAt": "2026-12-15T10:08:02.722Z"
+        },
+        {
+          "sessionId": "ses_d86d3a439ffeg3O4uw7252k0tH",
+          "cwd": "/data/data/com.termux/files/usr/tmp/opencode/spike-config/home/tmp-acp-spike-config",
+          "title": "Config-spike-ok reply",
+          "updatedAt": "2026-12-15T10:08:02.566Z"
+        }
+      ],
+      "nextCursor": "eyJvcmRlciI6ImRlc2MiLCJhbmNob3IiOnsiaWQiOiJzZXNfZDg2ZDNhNDM5ZmZlZzNPNHV3NzI1MmswdEgiLCJ0aW1lIjoxNzk3MzI5MjgyNTY2LCJkaXJlY3Rpb24iOiJuZXh0In19"
+    }
+  }
+}

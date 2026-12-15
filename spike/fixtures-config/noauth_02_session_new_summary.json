@@ -1,0 +1,51 @@
+{
+  "sessionId": "ses_d86d15259ffe1qcsNZDW5tB6yb",
+  "currents": {
+    "model": "opencode/big-pickle",
+    "mode": "build"
+  },
+  "configOptions": [
+    {
+      "id": "model",
+      "name": "Model",
+      "category": "model",
+      "type": "select",
+      "currentValue": "opencode/big-pickle",
+      "nOptions": 11,
+      "firstOptions": [
+        {
+          "value": "opencode/big-pickle",
+          "name": "opencode/Big Pickle"
+        },
+        {
+          "value": "opencode/deepseek-v4.1-flash-free",
+          "name": "opencode/DeepSeek V4.1 Flash Free"
+        },
+        {
+          "value": "opencode/flint-v1.1-free",
+          "name": "opencode/Flint 1.1 Free"
+        }
+      ]
+    },
+    {
+      "id": "mode",
+      "name": "Session Mode",
+      "category": "mode",
+      "type": "select",
+      "currentValue": "build",
+      "nOptions": 2,
+      "options": [
+        {
+          "value": "build",
+          "name": "Build",
+          "description": "The default agent. Executes tools based on configured permissions."
+        },
+        {
+          "value": "plan",
+          "name": "Plan",
+          "description": "Read-only agent for exploring the codebase and planning work before implementation."
+        }
+      ]
+    }
+  ]
+}

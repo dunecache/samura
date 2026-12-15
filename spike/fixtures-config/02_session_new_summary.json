@@ -1,0 +1,82 @@
+{
+  "sessionId": "ses_d86d3a439ffeg3O4uw7252k0tH",
+  "currents": {
+    "model": "google/gemini-3.5-flash-lite",
+    "effort": "default",
+    "mode": "build"
+  },
+  "configOptions": [
+    {
+      "id": "model",
+      "name": "Model",
+      "category": "model",
+      "type": "select",
+      "currentValue": "google/gemini-3.5-flash-lite",
+      "nOptions": 387,
+      "firstOptions": [
+        {
+          "value": "google/deep-research-max-preview-04-2026",
+          "name": "google/Deep Research Max Preview (Apr-21-2026)"
+        },
+        {
+          "value": "google/deep-research-preview-04-2026",
+          "name": "google/Deep Research Preview (Apr-21-2026)"
+        },
+        {
+          "value": "google/gemini-2.5-flash-lite",
+          "name": "google/Gemini 2.5 Flash-Lite"
+        }
+      ]
+    },
+    {
+      "id": "effort",
+      "name": "Effort",
+      "category": "thought_level",
+      "type": "select",
+      "currentValue": "default",
+      "nOptions": 5,
+      "options": [
+        {
+          "value": "minimal",
+          "name": "Minimal"
+        },
+        {
+          "value": "low",
+          "name": "Low"
+        },
+        {
+          "value": "medium",
+          "name": "Medium"
+        },
+        {
+          "value": "high",
+          "name": "High"
+        },
+        {
+          "value": "default",
+          "name": "Default"
+        }
+      ]
+    },
+    {
+      "id": "mode",
+      "name": "Session Mode",
+      "category": "mode",
+      "type": "select",
+      "currentValue": "build",
+      "nOptions": 2,
+      "options": [
+        {
+          "value": "build",
+          "name": "Build",
+          "description": "The default agent. Executes tools based on configured permissions."
+        },
+        {
+          "value": "plan",
+          "name": "Plan",
+          "description": "Read-only agent for exploring the codebase and planning work before implementation."
+        }
+      ]
+    }
+  ]
+}
