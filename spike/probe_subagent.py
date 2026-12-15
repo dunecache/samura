@@ -177,7 +177,8 @@ def main():
         acp.collect_idle(IDLE_SECS)
         loaded, _ = acp.request("session/load", {"sessionId": sid, "cwd": cwd, "mcpServers": []}, timeout=90)
         summary["session_load"] = loaded
-        save("prompt_subagent_wait.json", {"summary": summary, "lines": acp.lines})
+        save(os.environ.get("SPIKE_FIXTURE_NAME", "prompt_subagent_wait.json"),
+             {"summary": summary, "lines": acp.lines})
         return 0
     finally:
         try:
