@@ -49,10 +49,8 @@ read app-private paths / lacks permission).
 
 ## Deferred (with reason)
 
-- Kill-mid-download and offline-toggle resume on device: binary
-  already installed post-fix; re-testing needs another clear-data
-  cycle. The dedicated self-update verification ticket (#16)
-  covers kill/resume on device properly once #13 lands.
+- Offline-toggle resume on device: not yet exercised manually
+  (covered by unit tests; #16 covers it once #13 lands).
 - Rotation during phases: activity declares the same
   `configChanges` as the host and state is service-owned
   (snapshot replay) — by construction + unit tests; manual
