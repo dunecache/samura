@@ -25,6 +25,10 @@ read app-private paths / lacks permission).
   forwards only on READY (successful ACP `initialize`), so ACP is
   running. Stock Termux session (this verification) coexists
   throughout: no interference.
+- **Kill-mid-download resume verified (user-confirmed 2026-12-15):**
+  app killed during the OpenCode download, relaunched, and the
+  download resumed/completed successfully (resumable `.part` +
+  Range path exercised on device).
 - **Not visible cross-uid (recorded):** from stock Termux, Samura's
   processes/logcat/dumpsys are inaccessible (uid isolation, DUMP
   permission) — verified empirically. In-app state is the only
