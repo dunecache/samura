@@ -408,7 +408,13 @@ Tests:
         assertEquals(project.getAbsolutePath(), backend.getActiveProjectPath());
         assertTrue(backend.setActiveProject(TEST_HOME));
         assertNull(backend.getActiveProjectPath());
-        assertEquals(1, backend.listProjects().size()); // only Home after project delete
+        List<Projects.Entry> listed = backend.listProjects();
+        assertTrue(listed.get(0).home);
+        boolean hasProject = false;
+        for (Projects.Entry e : listed) {
+            if (e.path.equals(project.getAbsolutePath())) hasProject = true;
+        }
+        assertTrue(hasProject);
     } finally {
         backend.stop();
         project.delete();
