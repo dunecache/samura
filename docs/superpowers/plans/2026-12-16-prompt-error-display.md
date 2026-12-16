@@ -96,7 +96,9 @@ In `PromptErrorTest` (Robolectric runner, `@RunWith(RobolectricTestRunner.class)
 
 @Test public void cleanStripsWrappersAndCapsLength() {
     assertEquals("boom", PromptError.clean("prompt error: Internal error: boom"));
-    String longRaw = "x".repeat(400);
+    StringBuilder sb = new StringBuilder();
+    for (int i = 0; i < 400; i++) sb.append('x');
+    String longRaw = sb.toString();
     String cleaned = PromptError.clean(longRaw);
     assertTrue(cleaned.length() <= 241 && cleaned.endsWith("…"));
     assertEquals("The provider returned an error.", PromptError.clean("prompt error:  "));
@@ -151,7 +153,7 @@ Pure static helper, no Android dependencies. Signal substrings exactly per spec 
 - LIMIT: `insufficient_quota`, `limit reached`, `quota exceeded`, `exceeded your current quota`, `usage limit`, `billing`
 - RATE_LIMITED: `429`, `rate limit`, `too many requests`, `resource_exhausted`
 
-`clean(raw)`: null → fallback. Trim; strip leading `prompt error:`; strip leading `Internal error:`; strip `Provider request failed with HTTP <digits>:` (regex). Then: if the remainder contains `[` or `{`, try `new JSONObject(...)` / `new JSONArray(...)` parsing and walk for the first `message` string (depth-first, bounded); on parse failure fall back to regex `"message"\s*:\s*"([^"]*)"`. Collapse `\s+` to single spaces, trim, cap at 240 chars + `…`. Empty after all stripping → fallback "The provider returned an error.". `"x".repeat(400)` needs Java 11+ — the test source level in this repo is Java 11+ (check `build.gradle` `compileOptions`); if 1.8, build the string with a loop in the test instead. Note: `clean` runs on the bare error message from the backend — HomeActivity strips the `prompt error: ` status prefix before calling classify/clean (the strip here is belt-and-braces for direct callers/tests).
+`clean(raw)`: null → fallback. Trim; strip leading `prompt error:`; strip leading `Internal error:`; strip `Provider request failed with HTTP <digits>:` (regex). Then: if the remainder contains `[` or `{`, try `new JSONObject(...)` / `new JSONArray(...)` parsing and walk for the first `message` string (depth-first, bounded); on parse failure fall back to regex `"message"\s*:\s*"([^"]*)"`. Collapse `\s+` to single spaces, trim, cap at 240 chars + `…`. Empty after all stripping → fallback "The provider returned an error.". Source level is Java 8 (`VERSION_1_8` in `app/build.gradle`), so no `String.repeat` in tests or code. Note: `clean` runs on the bare error message from the backend — HomeActivity strips the `prompt error: ` status prefix before calling classify/clean (the strip here is belt-and-braces for direct callers/tests).
 
 - [ ] **Step 4: Run test to verify it passes**
 
